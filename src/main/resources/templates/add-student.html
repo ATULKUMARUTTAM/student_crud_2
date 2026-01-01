@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add New Student</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 600px;
+        }
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        .card-header {
+            background-color: #0d6efd;
+            color: white;
+            border-radius: 12px 12px 0 0 !important;
+        }
+        .btn-back {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="card">
+        <div class="card-header text-center py-4">
+            <h2 class="mb-0">Add New Student</h2>
+        </div>
+        <div class="card-body p-5">
+
+            <!-- Form -->
+            <form th:action="@{/add}" th:object="${student}" method="post" class="needs-validation" novalidate>
+
+                <!-- Name Field -->
+                <div class="mb-4">
+                    <label for="name" class="form-label fw-bold">Name</label>
+                    <input type="text"
+                           th:field="*{name}"
+                           class="form-control form-control-lg"
+                           id="name"
+                           placeholder="Enter student name"
+                           required
+                           minlength="2" />
+                    <div class="invalid-feedback">
+                        Please enter a valid name (at least 2 characters).
+                    </div>
+                    <!-- Server-side error for name -->
+                    <div th:if="${#fields.hasErrors('name')}" class="text-danger mt-1">
+                        <small th:errors="*{name}">Name error</small>
+                    </div>
+                </div>
+
+                <!-- Email Field -->
+                <div class="mb-4">
+                    <label for="email" class="form-label fw-bold">Email</label>
+                    <input type="email"
+                           th:field="*{email}"
+                           class="form-control form-control-lg"
+                           id="email"
+                           placeholder="Enter student email"
+                           required />
+                    <div class="invalid-feedback">
+                        Please enter a valid email address.
+                    </div>
+                    <!-- Server-side error for email -->
+                    <div th:if="${#fields.hasErrors('email')}" class="text-danger mt-1">
+                        <small th:errors="*{email}">Email error</small>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        Add Student
+                    </button>
+                </div>
+            </form>
+
+            <!-- Back Link -->
+            <div class="text-center btn-back">
+                <a th:href="@{/}" class="btn btn-outline-secondary btn-lg">
+                    ← Back to Student List
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS for form validation -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Enable Bootstrap client-side validation
+    (() => {
+        'use strict'
+        const forms = document.querySelectorAll('.needs-validation')
+        Array.from(forms).forEach(form => {
+            form.addEventListener('submit', event => {
+                if (!form.checkValidity()) {
+                    event.preventDefault()
+                    event.stopPropagation()
+                }
+                form.classList.add('was-validated')
+            }, false)
+        })
+    })()
+</script>
+</body>
+</html>
